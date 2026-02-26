@@ -1,18 +1,9 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  Container,
-  Row,
-  Col,
-  Card,
-  CardBody,
-} from "reactstrap";
+import { Container, Row, Col, Card, CardBody } from "reactstrap";
 
-import {
-  selectActiveEventTypes,
-  selectEventType,
-} from "../../store/booking";
+import { selectActiveEventTypes, selectEventType } from "../../store/booking";
 import { LOCATION_ICON, LOCATION_LABEL } from "./utils/bookingUtils";
 
 // ─── Duration badge helper ─────────────────────────────────────────────────
@@ -25,14 +16,15 @@ function durationLabel(mins) {
 
 // ─── Single event type card ────────────────────────────────────────────────
 const EventTypeCard = ({ eventType, onSelect }) => {
-  const locationIcon = LOCATION_ICON[eventType.location_type] || "ri-links-line";
+  const locationIcon =
+    LOCATION_ICON[eventType.location_type] || "ri-links-line";
   const locationLabel = LOCATION_LABEL[eventType.location_type] || "Online";
   const noticeStr =
     eventType.min_notice_mins >= 1440
       ? `${eventType.min_notice_mins / 1440}d notice`
       : eventType.min_notice_mins >= 60
-      ? `${eventType.min_notice_mins / 60}h notice`
-      : null;
+        ? `${eventType.min_notice_mins / 60}h notice`
+        : null;
 
   return (
     <Card
@@ -42,7 +34,6 @@ const EventTypeCard = ({ eventType, onSelect }) => {
     >
       <CardBody className="p-4">
         <div className="d-flex align-items-center gap-4">
-
           {/* Left column: accent icon circle + Select link */}
           <div className="d-flex flex-column align-items-center gap-2 flex-shrink-0">
             <div
@@ -59,7 +50,8 @@ const EventTypeCard = ({ eventType, onSelect }) => {
               />
             </div>
             <span className="text-primary fw-semibold fs-12 d-flex align-items-center">
-              Select&nbsp;<i className="ri-arrow-right-s-line" />
+              Select&nbsp;
+              <i className="ri-arrow-right-s-line" />
             </span>
           </div>
 
@@ -88,7 +80,6 @@ const EventTypeCard = ({ eventType, onSelect }) => {
               </span>
             </div>
           </div>
-
         </div>
       </CardBody>
     </Card>
@@ -107,7 +98,7 @@ const EventSelectionPage = () => {
 
   // Filter to this owner's event types (mock: match by ownerSlug field)
   const eventTypes = allActiveEventTypes.filter(
-    (et) => et.owner_slug === ownerSlug
+    (et) => et.owner_slug === ownerSlug,
   );
 
   // If slug doesn't match any owner in mock data, show all (dev convenience)
@@ -132,7 +123,6 @@ const EventSelectionPage = () => {
       <Container>
         <Row className="justify-content-center">
           <Col md={6} lg={5}>
-
             {/* ── Owner profile header ────────────────────────────────── */}
             <div className="text-center mb-4">
               <div
@@ -176,10 +166,10 @@ const EventSelectionPage = () => {
             <div className="text-center mt-4">
               <p className="text-muted fs-12 mb-0">
                 <i className="ri-calendar-check-line me-1" />
-                Powered by <strong className="text-primary">CalScheduler</strong>
+                Powered by{" "}
+                <strong className="text-primary">CalScheduler</strong>
               </p>
             </div>
-
           </Col>
         </Row>
       </Container>

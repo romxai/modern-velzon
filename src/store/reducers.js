@@ -60,13 +60,13 @@ import DashboardNFT from "./dashboardNFT/reducer";
 import Team from "./team/reducer";
 
 // File Manager
-import FileManager from "./fileManager/reducer"
+import FileManager from "./fileManager/reducer";
 
 // To do
-import Todos from "./todos/reducer"
+import Todos from "./todos/reducer";
 
 // Job
-import Jobs from './job/reducer'
+import Jobs from "./job/reducer";
 
 //API Key
 import APIKey from "./apikey/reducer";
@@ -77,38 +77,38 @@ import { availabilityReducer as Availability } from "./booking";
 import { bookingsReducer as Bookings } from "./booking";
 
 const rootReducer = combineReducers({
-    // public
-    Layout,
-    Login,
-    Account,
-    ForgetPassword,
-    Profile,
-    Calendar,
-    chat,
-    Projects,
-    Ecommerce,
-    Tasks,
-    changeNumber,
-    Crypto,
-    Tickets,
-    Crm,
-    Invoice,
-    Mailbox,
-    DashboardAnalytics,
-    DashboardCRM,
-    DashboardEcommerce,
-    DashboardCrypto,
-    DashboardProject,
-    DashboardNFT,
-    Team,
-    FileManager,
-    Todos,
-    Jobs,
-    APIKey,
-    // Booking & Scheduling
-    EventTypes,
-    Availability,
-    Bookings,
+  // public
+  Layout,
+  Login,
+  Account,
+  ForgetPassword,
+  Profile,
+  Calendar,
+  chat,
+  Projects,
+  Ecommerce,
+  Tasks,
+  changeNumber,
+  Crypto,
+  Tickets,
+  Crm,
+  Invoice,
+  Mailbox,
+  DashboardAnalytics,
+  DashboardCRM,
+  DashboardEcommerce,
+  DashboardCrypto,
+  DashboardProject,
+  DashboardNFT,
+  Team,
+  FileManager,
+  Todos,
+  Jobs,
+  APIKey,
+  // Booking & Scheduling
+  EventTypes,
+  Availability,
+  Bookings,
 });
 
 export default rootReducer;

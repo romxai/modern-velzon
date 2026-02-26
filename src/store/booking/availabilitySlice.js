@@ -2,8 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 
 // ─── Rule type constants ───────────────────────────────────────────────────
 export const RULE_TYPES = {
-  RECURRING: "recurring",   // repeats every week on a specified day
-  ONE_TIME: "one_time",     // applies only to a specific calendar date
+  RECURRING: "recurring", // repeats every week on a specified day
+  ONE_TIME: "one_time", // applies only to a specific calendar date
 };
 
 // Day-of-week helpers (ISO: 1=Mon … 7=Sun, matching date-fns / Luxon convention)
@@ -98,7 +98,7 @@ const MOCK_AVAILABILITY_RULES = [
   {
     id: "avail_08",
     rule_type: RULE_TYPES.ONE_TIME,
-    date_utc: "2026-03-06",       // this Friday specifically blocked
+    date_utc: "2026-03-06", // this Friday specifically blocked
     start_time_utc: "00:00",
     end_time_utc: "23:59",
     is_available: false,
@@ -108,7 +108,7 @@ const MOCK_AVAILABILITY_RULES = [
   {
     id: "avail_09",
     rule_type: RULE_TYPES.ONE_TIME,
-    date_utc: "2026-03-07",       // Saturday, special hours
+    date_utc: "2026-03-07", // Saturday, special hours
     start_time_utc: "10:00",
     end_time_utc: "14:00",
     is_available: true,
@@ -149,8 +149,7 @@ const availabilitySlice = createSlice({
         action.payload;
       const rule = state.rules.find(
         (r) =>
-          r.rule_type === RULE_TYPES.RECURRING &&
-          r.day_of_week === day_of_week
+          r.rule_type === RULE_TYPES.RECURRING && r.day_of_week === day_of_week,
       );
       if (rule) {
         if (start_time_utc !== undefined) rule.start_time_utc = start_time_utc;
@@ -169,13 +168,11 @@ export const selectAllRules = (state) => state.Availability.rules;
 
 export const selectRecurringRules = (state) =>
   state.Availability.rules.filter(
-    (r) => r.rule_type === RULE_TYPES.RECURRING && r.is_available
+    (r) => r.rule_type === RULE_TYPES.RECURRING && r.is_available,
   );
 
 export const selectOneTimeRules = (state) =>
-  state.Availability.rules.filter(
-    (r) => r.rule_type === RULE_TYPES.ONE_TIME
-  );
+  state.Availability.rules.filter((r) => r.rule_type === RULE_TYPES.ONE_TIME);
 
 /**
  * Returns the effective availability rules for a given ISO date string (YYYY-MM-DD).
@@ -186,7 +183,7 @@ export const selectRulesForDate = (dateStr) => (state) => {
 
   // One-time override wins for that date
   const oneTimePriority = rules.filter(
-    (r) => r.rule_type === RULE_TYPES.ONE_TIME && r.date_utc === dateStr
+    (r) => r.rule_type === RULE_TYPES.ONE_TIME && r.date_utc === dateStr,
   );
   if (oneTimePriority.length) return oneTimePriority;
 
@@ -197,7 +194,7 @@ export const selectRulesForDate = (dateStr) => (state) => {
   const isoDay = jsDay === 0 ? 7 : jsDay;
 
   return rules.filter(
-    (r) => r.rule_type === RULE_TYPES.RECURRING && r.day_of_week === isoDay
+    (r) => r.rule_type === RULE_TYPES.RECURRING && r.day_of_week === isoDay,
   );
 };
 

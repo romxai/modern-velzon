@@ -95,7 +95,7 @@ export function todayStr() {
 export function getRulesForDate(allRules, dateStr) {
   // One-time overrides for this exact date
   const oneTime = allRules.filter(
-    (r) => r.rule_type === RULE_TYPES.ONE_TIME && r.date_utc === dateStr
+    (r) => r.rule_type === RULE_TYPES.ONE_TIME && r.date_utc === dateStr,
   );
   if (oneTime.length) return oneTime;
 
@@ -104,7 +104,7 @@ export function getRulesForDate(allRules, dateStr) {
   const jsDay = jsDate.getUTCDay();
   const isoDay = jsDay === 0 ? 7 : jsDay;
   return allRules.filter(
-    (r) => r.rule_type === RULE_TYPES.RECURRING && r.day_of_week === isoDay
+    (r) => r.rule_type === RULE_TYPES.RECURRING && r.day_of_week === isoDay,
   );
 }
 
@@ -133,10 +133,10 @@ export function generateSlots(
   allBookings,
   durationMins,
   bufferAfterMins = 0,
-  minNoticeMins = 0
+  minNoticeMins = 0,
 ) {
   const effectiveRules = getRulesForDate(allRules, dateStr).filter(
-    (r) => r.is_available
+    (r) => r.is_available,
   );
 
   if (!effectiveRules.length) return [];
@@ -260,13 +260,14 @@ export function buildGoogleCalendarUrl({
   description = "",
   meetLink = "",
 }) {
-  const fmt = (iso) =>
-    iso.replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const fmt = (iso) => iso.replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: title,
     dates: `${fmt(startISO)}/${fmt(endISO)}`,
-    details: description ? `${description}\n\nJoin: ${meetLink}` : `Join: ${meetLink}`,
+    details: description
+      ? `${description}\n\nJoin: ${meetLink}`
+      : `Join: ${meetLink}`,
     location: meetLink,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;

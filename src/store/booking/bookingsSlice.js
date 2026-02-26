@@ -19,7 +19,7 @@ const MOCK_BOOKINGS = [
   // ── Upcoming bookings ─────────────────────────────────────────────────────
   {
     id: "book_01",
-    event_type_id: "evt_02",           // Discovery Meeting (30 min)
+    event_type_id: "evt_02", // Discovery Meeting (30 min)
     attendee_name: "Sarah Thompson",
     attendee_email: "sarah.thompson@example.com",
     attendee_timezone: "America/New_York",
@@ -36,7 +36,7 @@ const MOCK_BOOKINGS = [
   },
   {
     id: "book_02",
-    event_type_id: "evt_03",           // In-Depth Consultation (60 min)
+    event_type_id: "evt_03", // In-Depth Consultation (60 min)
     attendee_name: "Marcus Rivera",
     attendee_email: "m.rivera@techstart.io",
     attendee_timezone: "Europe/London",
@@ -53,7 +53,7 @@ const MOCK_BOOKINGS = [
   },
   {
     id: "book_03",
-    event_type_id: "evt_01",           // Quick Intro Call (15 min)
+    event_type_id: "evt_01", // Quick Intro Call (15 min)
     attendee_name: "Priya Nair",
     attendee_email: "priya.nair@globalops.com",
     attendee_timezone: "Asia/Kolkata",
@@ -69,7 +69,7 @@ const MOCK_BOOKINGS = [
   },
   {
     id: "book_04",
-    event_type_id: "evt_04",           // Product Demo (30 min)
+    event_type_id: "evt_04", // Product Demo (30 min)
     attendee_name: "James O'Brien",
     attendee_email: "jobrien@innovate.co",
     attendee_timezone: "America/Chicago",
@@ -86,7 +86,7 @@ const MOCK_BOOKINGS = [
   },
   {
     id: "book_05",
-    event_type_id: "evt_02",           // Discovery Meeting (30 min)
+    event_type_id: "evt_02", // Discovery Meeting (30 min)
     attendee_name: "Lena Müller",
     attendee_email: "lena.muller@eurotech.de",
     attendee_timezone: "Europe/Berlin",
@@ -104,7 +104,7 @@ const MOCK_BOOKINGS = [
   // ── Rescheduled booking ────────────────────────────────────────────────────
   {
     id: "book_06",
-    event_type_id: "evt_03",           // In-Depth Consultation (60 min)
+    event_type_id: "evt_03", // In-Depth Consultation (60 min)
     attendee_name: "Carlos Mendez",
     attendee_email: "carlos@latamventures.mx",
     attendee_timezone: "America/Mexico_City",
@@ -124,7 +124,7 @@ const MOCK_BOOKINGS = [
   // ── Past / completed bookings ─────────────────────────────────────────────
   {
     id: "book_07",
-    event_type_id: "evt_01",           // Quick Intro Call (15 min)
+    event_type_id: "evt_01", // Quick Intro Call (15 min)
     attendee_name: "Aiko Tanaka",
     attendee_email: "atanaka@tokyosoft.jp",
     attendee_timezone: "Asia/Tokyo",
@@ -138,7 +138,7 @@ const MOCK_BOOKINGS = [
   },
   {
     id: "book_08",
-    event_type_id: "evt_02",           // Discovery Meeting (30 min)
+    event_type_id: "evt_02", // Discovery Meeting (30 min)
     attendee_name: "Nathan Brooks",
     attendee_email: "nbrooks@startupnation.us",
     attendee_timezone: "America/Los_Angeles",
@@ -158,7 +158,7 @@ const MOCK_BOOKINGS = [
 const initialState = {
   bookings: MOCK_BOOKINGS,
   // Funnel state — holds the slot chosen in the Calendar view
-  pendingSlot: null,    // { date: "YYYY-MM-DD", start_time: ISO, end_time: ISO, event_type_id }
+  pendingSlot: null, // { date: "YYYY-MM-DD", start_time: ISO, end_time: ISO, event_type_id }
   confirmedBooking: null, // last successfully created booking (for Confirmation page)
   isLoading: false,
   error: null,
@@ -234,9 +234,7 @@ export const selectAllBookings = (state) => state.Bookings.bookings;
 export const selectUpcomingBookings = (state) => {
   const now = new Date().toISOString();
   return state.Bookings.bookings.filter(
-    (b) =>
-      b.start_time > now &&
-      b.status !== BOOKING_STATUS.CANCELLED
+    (b) => b.start_time > now && b.status !== BOOKING_STATUS.CANCELLED,
   );
 };
 
@@ -246,7 +244,8 @@ export const selectPastBookings = (state) => {
 };
 
 export const selectPendingSlot = (state) => state.Bookings.pendingSlot;
-export const selectConfirmedBooking = (state) => state.Bookings.confirmedBooking;
+export const selectConfirmedBooking = (state) =>
+  state.Bookings.confirmedBooking;
 
 /**
  * Returns all confirmed/rescheduled bookings for a specific event type.
@@ -255,8 +254,7 @@ export const selectConfirmedBooking = (state) => state.Bookings.confirmedBooking
 export const selectBookingsByEventType = (eventTypeId) => (state) =>
   state.Bookings.bookings.filter(
     (b) =>
-      b.event_type_id === eventTypeId &&
-      b.status !== BOOKING_STATUS.CANCELLED
+      b.event_type_id === eventTypeId && b.status !== BOOKING_STATUS.CANCELLED,
   );
 
 /**

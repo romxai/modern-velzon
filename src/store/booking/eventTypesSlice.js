@@ -20,9 +20,9 @@ const MOCK_EVENT_TYPES = [
     duration_minutes: 15,
     buffer_before_mins: 0,
     buffer_after_mins: 5,
-    min_notice_mins: 60,        // at least 1 hour notice
+    min_notice_mins: 60, // at least 1 hour notice
     location_type: LOCATION_TYPES.GOOGLE_MEET,
-    color: "#3b82f6",           // display accent colour
+    color: "#3b82f6", // display accent colour
     is_active: true,
     owner_slug: "john-doe",
   },
@@ -35,7 +35,7 @@ const MOCK_EVENT_TYPES = [
     duration_minutes: 30,
     buffer_before_mins: 5,
     buffer_after_mins: 10,
-    min_notice_mins: 120,       // at least 2 hours notice
+    min_notice_mins: 120, // at least 2 hours notice
     location_type: LOCATION_TYPES.GOOGLE_MEET,
     color: "#10b981",
     is_active: true,
@@ -50,7 +50,7 @@ const MOCK_EVENT_TYPES = [
     duration_minutes: 60,
     buffer_before_mins: 10,
     buffer_after_mins: 15,
-    min_notice_mins: 1440,      // at least 24 hours notice
+    min_notice_mins: 1440, // at least 24 hours notice
     location_type: LOCATION_TYPES.GOOGLE_MEET,
     color: "#8b5cf6",
     is_active: true,
@@ -65,7 +65,7 @@ const MOCK_EVENT_TYPES = [
     duration_minutes: 30,
     buffer_before_mins: 5,
     buffer_after_mins: 5,
-    min_notice_mins: 240,       // at least 4 hours notice
+    min_notice_mins: 240, // at least 4 hours notice
     location_type: LOCATION_TYPES.ZOOM,
     color: "#f59e0b",
     is_active: true,
@@ -80,10 +80,10 @@ const MOCK_EVENT_TYPES = [
     duration_minutes: 20,
     buffer_before_mins: 0,
     buffer_after_mins: 0,
-    min_notice_mins: 30,        // at least 30 minutes notice
+    min_notice_mins: 30, // at least 30 minutes notice
     location_type: LOCATION_TYPES.PHONE,
     color: "#ef4444",
-    is_active: false,           // draft / inactive
+    is_active: false, // draft / inactive
     owner_slug: "john-doe",
   },
 ];
@@ -91,7 +91,7 @@ const MOCK_EVENT_TYPES = [
 // ─── Initial State ─────────────────────────────────────────────────────────
 const initialState = {
   items: MOCK_EVENT_TYPES,
-  selectedEventType: null,   // used on the booking funnel
+  selectedEventType: null, // used on the booking funnel
   isLoading: false,
   error: null,
 };
